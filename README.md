@@ -2,6 +2,13 @@
 
 A framework that allows rendering OpenGL (ES) contents on an NSThread.
 
+Native OpenGL is the default Swift package trait. Enable the `ANGLE` trait to
+use OpenGL ES via EGL. ANGLE binaries are provided by the separate
+[angle-apple](https://github.com/celestiamobile/angle-apple) Swift package, which
+AsyncGL depends on starting at version `1.1.57`. Clients using ANGLE without AsyncGL
+should depend on angle-apple's `ANGLE` product directly; AsyncGL no longer
+exports that product.
+
 The controller initializer requires a `multiThreaded` argument; pass `false` to
 preserve the previous behavior. Passing `true` enables native driver multithreading
 using `EAGLContext.multiThreaded` or CGL's `kCGLCEMPEngine` on the render context.

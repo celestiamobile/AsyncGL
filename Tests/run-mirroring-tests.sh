@@ -4,8 +4,8 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 swift build --scratch-path "$root/.build/native-mirroring"
-egl="$root/.build/artifacts/asyncgl/libEGL/libEGL.xcframework/macos-arm64_x86_64"
-gles="$root/.build/artifacts/asyncgl/libGLESv2/libGLESv2.xcframework/macos-arm64_x86_64"
+egl="$root/.build/artifacts/angle-apple/libEGL/libEGL.xcframework/macos-arm64_x86_64"
+gles="$root/.build/artifacts/angle-apple/libGLESv2/libGLESv2.xcframework/macos-arm64_x86_64"
 work="$(mktemp -d "${TMPDIR:-/tmp}/asyncgl-mirroring.XXXXXX")"
 mkdir "$work/bin" "$work/Frameworks"
 trap 'rm -f "$work/bin/mirroring-tests" "$work/bin/native-mirroring-tests" "$work/Frameworks/libGLESv2.framework"; rmdir "$work/bin" "$work/Frameworks" "$work"' EXIT
